@@ -1,0 +1,56 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Defines what editors can change in app.pagescms.org. Editors fill in fields only;
+# layout and design stay in index.html.
+
+content:
+  - name: banner
+    label: Aktions-Banner
+    type: file
+    path: content/banner.json
+    fields:
+      - name: active
+        label: Banner anzeigen
+        description: Aus = der Banner ist auf der Webseite nicht zu sehen.
+        type: boolean
+        default: true
+      - name: headline
+        label: Überschrift
+        description: "Ein kurzer Satz. Beispiel: Schenken Sie sich zu Weihnachten ein neues Bad."
+        type: string
+        required: true
+        options:
+          maxlength: 80
+      - name: offer
+        label: Angebot
+        description: "Das Wichtigste in wenigen Worten, wird fett gezeigt. Beispiel: 10 % Rabatt auf neue Bäder. Kann leer bleiben."
+        type: string
+        options:
+          maxlength: 60
+      - name: text
+        label: Zusatztext
+        description: Ein bis zwei Sätze zu den Bedingungen. Kann leer bleiben.
+        type: text
+        options:
+          maxlength: 200
+      - name: valid_until
+        label: Gültig bis
+        description: Nach diesem Tag verschwindet der Banner von selbst. Das Datum steht auch im Banner.
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: button_label
+        label: Beschriftung des Knopfs
+        description: "Beispiel: Beratung anfragen. Leer = kein Knopf."
+        type: string
+        options:
+          maxlength: 30
+      - name: button_target
+        label: Wohin führt der Knopf?
+        type: select
+        default: anfrage
+        options:
+          values:
+            - { value: anfrage, label: Anfrage-Formular öffnen }
+            - { value: ausstellung, label: Zur Ausstellung }
+            - { value: leistungen, label: Zu den Leistungen }
+            - { value: kontakt, label: Zum Kontakt-Bereich }
