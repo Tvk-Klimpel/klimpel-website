@@ -57,6 +57,59 @@ content:
             - { value: leistungen, label: Zu den Leistungen }
             - { value: kontakt, label: Zum Kontakt-Bereich }
 
+  - name: anfrage
+    label: Anfrage-Fenster
+    type: file
+    path: _data/anfrage.yml
+    fields:
+      - name: headline
+        label: Überschrift
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: intro
+        label: Einleitung
+        type: text
+      - name: vorhaben
+        label: Auswahl „Ihr Vorhaben“
+        description: Eine Möglichkeit je Zeile. Die Möglichkeit für die Ausstellung muss das Wort „Ausstellung“ enthalten.
+        type: string
+        list: true
+      - name: wuensche_platzhalter
+        label: Beispieltext im Feld „Ihre Wünsche“
+        type: string
+      - name: foto_hinweis
+        label: Hinweis auf Fotos (im Formular)
+        description: Steht hervorgehoben über dem Knopf. Leer = kein Hinweis.
+        type: text
+      - name: form_hinweis
+        label: Hinweis unter dem Formular
+        type: text
+      - name: button_label
+        label: Beschriftung des Knopfs
+        type: string
+        required: true
+        options:
+          maxlength: 40
+      - name: fertig_headline
+        label: Überschrift nach dem Vorbereiten
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: fertig_text
+        label: Text nach dem Vorbereiten
+        type: text
+      - name: fertig_foto_hinweis
+        label: Hinweis auf Fotos (nach dem Vorbereiten)
+        description: Erinnert daran, die Fotos an die E-Mail anzuhängen. Leer = kein Hinweis.
+        type: text
+      - name: mail_foto_zeile
+        label: Satz zu den Fotos in der E-Mail
+        description: Wird in die vorbereitete E-Mail geschrieben. Leer = kein Satz.
+        type: string
+
   - name: ueber-uns
     label: Über uns
     type: file
