@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} — Klimpel Bäder, Berlin</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="theme-color" content="#183348">
+<!-- Test address only: keeps search engines out. Remove this line at go-live. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+<a class="wordmark" href="./" aria-label="Klimpel Bäder – Startseite">klimpel<span>BÄDER VOLLER IDEEN</span></a>
+<nav class="desktop-nav" aria-label="Hauptnavigation"><a href="./#inspiration">Inspiration</a><a href="./#leistungen">Leistungen</a><a href="./#ausstellung">Ausstellung</a><a href="ueber-uns.html"{% if page.nav == 'ueber-uns' %} aria-current="page"{% endif %}>Über uns</a><a href="stellen.html"{% if page.nav == 'stellen' %} aria-current="page"{% endif %}>Jobs</a></nav>
+<a class="button header-cta" href="./#kontakt">Beratung vereinbaren</a>
+<button class="menu-toggle" aria-label="Menü öffnen" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile Navigation" hidden><a href="./#inspiration">Inspiration</a><a href="./#leistungen">Leistungen</a><a href="./#ausstellung">Ausstellung</a><a href="ueber-uns.html">Über uns</a><a href="stellen.html">Jobs</a><a href="./#kontakt">Kontakt</a><a class="button" href="./#kontakt">Beratung vereinbaren</a></nav>
+<main id="inhalt">
+{{ content }}
+</main>
+<footer class="site-footer page-width"><div class="footer-main"><a class="wordmark" href="./">klimpel<span>BÄDER VOLLER IDEEN</span></a><p>Klimpel Bäder GmbH<br>Schloßstraße 67 · 12165 Berlin</p><p>We also speak English.<br><a href="mailto:info@klimpelbaeder.de?subject=Bathroom%20consultation">Let's talk about your bathroom.</a></p></div><div class="footer-bottom"><span>© <span id="year">2026</span> Klimpel Bäder GmbH</span><div><a href="https://klimpelbaeder.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a><a href="https://klimpelbaeder.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a></div></div></footer>
+<script>
+const menuToggle = document.querySelector('.menu-toggle');
+const mobileMenu = document.querySelector('#mobile-menu');
+const setMenu = open => { mobileMenu.hidden = !open; menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen'); };
+menuToggle.addEventListener('click', () => setMenu(mobileMenu.hidden));
+mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+window.matchMedia('(min-width: 851px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+document.querySelector('#year').textContent = new Date().getFullYear();
+</script>
+</body></html>

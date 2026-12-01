@@ -1,0 +1,35 @@
+---
+layout: page
+permalink: /ueber-uns.html
+nav: ueber-uns
+title: Über uns
+description: Klimpel Bäder in Berlin-Steglitz. Sanitärhandwerk seit den 1920er Jahren, heute Badgestaltung und Handwerk aus einer Hand.
+---
+{% comment %} Content comes from _data/ueber_uns.yml, edited in Pages CMS. {% endcomment %}
+{% assign u = site.data.ueber_uns %}
+<section class="page-head page-width">
+<p class="eyebrow">HANDWERK MIT GESCHICHTE</p>
+<h1>{{ u.headline | escape }}</h1>
+{% if u.intro and u.intro != "" %}<p class="page-lead">{{ u.intro | escape | newline_to_br }}</p>{% endif %}
+</section>
+{% if u.timeline and u.timeline.size > 0 %}
+<section class="split section-pad page-width" aria-labelledby="timeline-title">
+<p class="eyebrow" id="timeline-title">TRADITION UND ZUKUNFT</p>
+<ol class="timeline">
+{% for step in u.timeline %}<li><strong>{{ step.year | escape }}</strong><p>{{ step.text | escape | newline_to_br }}</p></li>
+{% endfor %}</ol>
+</section>
+{% endif %}
+{% assign body = u.body | strip %}
+{% if body != "" %}
+<section class="split section-pad page-width" style="padding-top:0">
+<p class="eyebrow">MEHR ÜBER UNS</p>
+<div class="prose">{{ body | markdownify }}</div>
+</section>
+{% endif %}
+<section class="band-ink section-pad">
+<div class="page-width cta-band">
+<div><p class="eyebrow">LERNEN SIE UNS KENNEN</p><h2>Am besten bei uns in der Ausstellung.</h2><p>Schloßstraße 67, 12165 Berlin. Montag bis Freitag von 09:00 bis 18:00 Uhr und gerne nach Vereinbarung.</p></div>
+<div class="cta-contact"><a class="button button-light" href="./#kontakt">Beratung vereinbaren</a><a href="tel:+49308344094">030 834 40 94</a><a href="mailto:info@klimpelbaeder.de">info@klimpelbaeder.de</a></div>
+</div>
+</section>

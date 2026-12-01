@@ -1,6 +1,8 @@
 # Pages CMS configuration (https://pagescms.org/docs/configuration/).
 # Defines what editors can change in app.pagescms.org. Editors fill in fields only;
-# layout and design stay in index.html.
+# layout and design stay in index.html, _layouts/ and the page templates.
+# Rule for this file: every key in a content file must be declared here as a field,
+# because Pages CMS drops undeclared keys when it saves.
 
 content:
   - name: banner
@@ -54,3 +56,126 @@ content:
             - { value: ausstellung, label: Zur Ausstellung }
             - { value: leistungen, label: Zu den Leistungen }
             - { value: kontakt, label: Zum Kontakt-Bereich }
+
+  - name: ueber-uns
+    label: Über uns
+    type: file
+    path: _data/ueber_uns.yml
+    fields:
+      - name: headline
+        label: Überschrift
+        type: string
+        required: true
+        options:
+          maxlength: 80
+      - name: intro
+        label: Einleitung
+        description: Zwei bis drei Sätze unter der Überschrift.
+        type: text
+      - name: timeline
+        label: Firmengeschichte
+        description: Ein Eintrag je Jahr. Die Einträge erscheinen in dieser Reihenfolge.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{year}"
+        fields:
+          - name: year
+            label: Jahr
+            type: string
+            required: true
+          - name: text
+            label: Was ist passiert?
+            type: text
+            required: true
+      - name: body
+        label: Weiterer Text
+        description: Erscheint unter der Firmengeschichte. Kann leer bleiben.
+        type: rich-text
+        options:
+          media: false
+
+  - name: stellen
+    label: Stellenanzeigen
+    type: collection
+    path: _stellen
+    filename: "{primary}.md"
+    view:
+      fields: [title, aktiv]
+      primary: title
+      sort: [title]
+    fields:
+      - name: title
+        label: Stellenbezeichnung
+        description: "Beispiel: Elektromeister (m/w/d)"
+        type: string
+        required: true
+      - name: aktiv
+        label: Stelle anzeigen
+        description: Aus = die Stelle ist auf der Webseite nicht zu sehen, bleibt aber hier gespeichert.
+        type: boolean
+        default: true
+      - name: einleitung
+        label: Einleitung
+        description: Ein bis drei Sätze. Kann leer bleiben.
+        type: text
+      - name: aufgaben
+        label: Aufgaben
+        description: Ein Punkt je Zeile.
+        type: string
+        list: true
+      - name: qualifikationen
+        label: Das bringen Sie mit
+        description: Ein Punkt je Zeile.
+        type: string
+        list: true
+      - name: angebot
+        label: Das bieten wir
+        description: Ein Punkt je Zeile. Kann leer bleiben.
+        type: string
+        list: true
+
+  - name: stellen-seite
+    label: Jobs-Seite (Texte und Kontakt)
+    type: file
+    path: _data/stellen_seite.yml
+    fields:
+      - name: headline
+        label: Überschrift
+        type: string
+        required: true
+        options:
+          maxlength: 80
+      - name: intro
+        label: Einleitung
+        type: text
+      - name: keine_stellen
+        label: Text, wenn keine Stelle offen ist
+        type: text
+      - name: vorteile_headline
+        label: Überschrift der Vorteile
+        type: string
+      - name: vorteile
+        label: Vorteile
+        description: Ein Vorteil je Zeile.
+        type: string
+        list: true
+      - name: bewerbung_headline
+        label: Überschrift zur Bewerbung
+        type: string
+      - name: bewerbung_text
+        label: Text zur Bewerbung
+        type: text
+      - name: kontakt_name
+        label: Ansprechperson
+        description: Kann leer bleiben. Dann steht kein Name auf der Seite.
+        type: string
+      - name: kontakt_email
+        label: E-Mail für Bewerbungen
+        type: string
+        required: true
+      - name: kontakt_telefon
+        label: Telefon
+        type: string
+        required: true

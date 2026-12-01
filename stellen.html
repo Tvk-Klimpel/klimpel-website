@@ -1,0 +1,48 @@
+---
+layout: page
+permalink: /stellen.html
+nav: stellen
+title: Jobs
+description: Offene Stellen bei Klimpel Bäder in Berlin-Steglitz. Handwerk, Planung und Bauleitung für Bad- und Wohnungssanierung.
+---
+{% comment %} Page texts come from _data/stellen_seite.yml, job ads from the _stellen folder. Both are edited in Pages CMS. {% endcomment %}
+{% assign s = site.data.stellen_seite %}
+{% assign jobs = site.stellen | where: "aktiv", true | sort: "title" %}
+{% assign phone = s.kontakt_telefon | remove: " " | remove: "/" | remove: "-" %}
+<section class="page-head page-width">
+<p class="eyebrow">ARBEITEN BEI KLIMPEL</p>
+<h1>{{ s.headline | escape }}</h1>
+{% if s.intro and s.intro != "" %}<p class="page-lead">{{ s.intro | escape | newline_to_br }}</p>{% endif %}
+</section>
+<section class="split section-pad page-width" aria-labelledby="jobs-title">
+<p class="eyebrow" id="jobs-title">UNSERE OFFENEN STELLEN</p>
+<div class="job-list">
+{% if jobs.size == 0 %}<p class="page-lead" style="margin-top:0">{{ s.keine_stellen | escape }}</p>{% endif %}
+{% for job in jobs %}
+<details>
+<summary>{{ job.title | escape }}<span class="plus" aria-hidden="true"></span></summary>
+<div class="job-body">
+{% if job.einleitung and job.einleitung != "" %}<p>{{ job.einleitung | escape | newline_to_br }}</p>{% endif %}
+{% if job.aufgaben and job.aufgaben.size > 0 %}<h3>Ihre Aufgaben</h3><ul>{% for item in job.aufgaben %}<li>{{ item | escape }}</li>{% endfor %}</ul>{% endif %}
+{% if job.qualifikationen and job.qualifikationen.size > 0 %}<h3>Das bringen Sie mit</h3><ul>{% for item in job.qualifikationen %}<li>{{ item | escape }}</li>{% endfor %}</ul>{% endif %}
+{% if job.angebot and job.angebot.size > 0 %}<h3>Das bieten wir</h3><ul>{% for item in job.angebot %}<li>{{ item | escape }}</li>{% endfor %}</ul>{% endif %}
+{% capture subject %}Bewerbung: {{ job.title }}{% endcapture %}
+<a class="button" href="mailto:{{ s.kontakt_email | escape }}?subject={{ subject | url_encode | replace: '+', '%20' }}">Auf diese Stelle bewerben</a>
+</div>
+</details>
+{% endfor %}
+</div>
+</section>
+{% if s.vorteile and s.vorteile.size > 0 %}
+<section class="band-ink section-pad" aria-labelledby="benefits-title">
+<div class="page-width split">
+<p class="eyebrow" id="benefits-title">KURZ UND KNAPP</p>
+<div><h2 style="margin-bottom:40px">{{ s.vorteile_headline | escape }}</h2>
+<ul class="benefits">{% for item in s.vorteile %}<li>{{ item | escape }}</li>{% endfor %}</ul></div>
+</div>
+</section>
+{% endif %}
+<section class="section-pad page-width cta-band">
+<div><p class="eyebrow">SO BEWERBEN SIE SICH</p><h2>{{ s.bewerbung_headline | escape }}</h2><p style="color:var(--muted)">{{ s.bewerbung_text | escape | newline_to_br }}</p></div>
+<div class="cta-contact">{% if s.kontakt_name and s.kontakt_name != "" %}<span style="font-size:.875rem;letter-spacing:0;color:var(--muted)">Ihre Ansprechperson: {{ s.kontakt_name | escape }}</span>{% endif %}<a href="tel:{{ phone | escape }}">{{ s.kontakt_telefon | escape }}</a><a href="mailto:{{ s.kontakt_email | escape }}?subject=Bewerbung">{{ s.kontakt_email | escape }}</a></div>
+</section>

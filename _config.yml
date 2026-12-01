@@ -1,0 +1,11 @@
+# Jekyll configuration. GitHub Pages builds the site from this branch on every push.
+# index.html has no front matter and is copied as-is; sub pages use _layouts/page.html.
+title: Klimpel Bäder
+lang: de
+
+collections:
+  stellen:
+    output: false
+
+exclude:
+  - README.md
