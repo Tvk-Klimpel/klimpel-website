@@ -1,0 +1,121 @@
+seo:
+  title: Klimpel Bäder — Bäder voller Ideen. Berlin.
+  description: "Ihr neues Bad beginnt mit einer guten Idee. Klimpel Bäder in Berlin-Steglitz: individuelle Badplanung, Renovierung und Handwerk aus einer Hand."
+hero:
+  eyebrow: |-
+    BADGESTALTUNG & HANDWERK
+    BERLIN · STEGLITZ
+  note: |-
+    Ein Raum für jeden Tag.
+    Ein Bad nur für Sie.
+  title_line1: BÄDER
+  title_line2: VOLLER IDEEN.
+  image: /media/hero.jpg
+  image_alt: "Inspiration: Dachbad mit beigen Natursteinfliesen, Dachfenster, Badewanne und gemauerter Dusche"
+  image_link_label: Räume zum Wohlfühlen entdecken
+  bottom_left: INDIVIDUELL GEPLANT. MIT SORGFALT GEMACHT.
+  bottom_right: IN BERLIN ZU HAUSE.
+intro:
+  eyebrow: IHR BAD. IHR LEBEN.
+  headline: |-
+    Es beginnt mit einer Idee.
+    Und endet mit dem guten
+    Gefühl, zu Hause zu sein.
+  text_left: Ein Bad ist etwas Persönliches. Ein Ort, der zu Ihrem Alltag passt — und an dem Sie gerne ankommen. Wir hören zu, denken mit und machen aus Ihren Vorstellungen einen Raum, der sich richtig anfühlt.
+  text_right: Von der ersten Skizze bis zum letzten Handgriff begleiten wir Ihre Badrenovierung. Mit individueller Planung, erfahrenem Handwerk und einem Ansprechpartner für das Ganze.
+  link_label: So entsteht Ihr neues Bad
+inspiration:
+  eyebrow: RÄUME, DIE INSPIRIEREN
+  headline: |-
+    So individuell
+    wie Sie.
+  text: |-
+    Klare Linien oder warme Materialien.
+    Viel Raum oder ein kleiner Grundriss.
+    Entdecken Sie, was Ihnen gefällt.
+  note: Die gezeigten Bilder dienen als Inspiration und sind vorläufige Platzhalter, keine Klimpel-Referenzprojekte.
+  stil_1:
+    title: Raum für Ruhe
+    tags: HELLE TÖNE · KLARE FORMEN
+    image: /media/stil-ruhe.jpg
+    image_alt: Helles Dachbad mit freistehender Wanne, grün gefliester Dusche und Pflanzen
+    text: Helle Oberflächen, sanfte Übergänge und reduzierte Formen lassen einen Raum großzügig wirken. Wir überlegen mit Ihnen, wie Licht, Stauraum und Ausstattung in Ihrem Grundriss zusammenfinden.
+  stil_2:
+    title: Ein Bad mit Charakter
+    tags: HOLZ · WÄRME · LEICHTIGKEIT
+    image: /media/stil-charakter.jpg
+    image_alt: Beiges Badezimmer mit Holzmöbeln, Badewanne und gläserner Dusche
+    text: Warmes Holz und sanfte Beigetöne bringen Wärme ins Bad. Transparente Flächen schaffen Leichtigkeit. Gemeinsam finden wir die Balance zwischen ausdrucksstarker Gestaltung und praktischen Details.
+leistungen:
+  eyebrow: ALLES GREIFT INEINANDER
+  headline: |-
+    Eine Idee.
+    Alle Gewerke.
+    Ein gutes Gefühl.
+  text: "Ob ein ganz neues Bad oder eine gezielte Veränderung: Wir verbinden Gestaltung und Handwerk zu einer Lösung, die zu Ihnen passt."
+  button_label: Über Ihr Vorhaben sprechen
+  eintraege:
+    - title: Ihr neues Bad
+      text: Wir planen Ihr Bad in 3D, wählen gemeinsam Materialien und Ausstattung aus und koordinieren die Umsetzung bis zur Abnahme.
+      tags: BERATUNG · PLANUNG · KOMPLETTRENOVIERUNG
+    - title: Eine Veränderung mit Wirkung
+      text: "Eine Dusche statt der Badewanne, ein neuer Waschtisch oder mehr Bewegungsfreiheit: Mit einer Teilrenovierung passen wir Ihr Bad an neue Wünsche an."
+      tags: TEILRENOVIERUNG · KOMFORT · BARRIEREARME LÖSUNGEN
+    - title: Passend bis ins Detail
+      text: Gerade in Berliner Bädern zählt jeder Zentimeter. Maßgefertigte Möbel und durchdachte Tischlerarbeiten schaffen Platz und geben dem Raum Charakter.
+      tags: BADMÖBEL · STAURAUM · TISCHLERARBEITEN
+    - title: Über das Bad hinaus
+      text: Auch für die Renovierung Ihrer Wohnung, Elektroarbeiten oder individuelle Türen und Fenster stehen wir Ihnen zur Seite.
+      tags: WOHNUNGSRENOVIERUNG · ELEKTRO · HANDWERK
+ablauf:
+  eyebrow: VOM WUNSCH ZUM WOHLFÜHLEN
+  headline: Wir kümmern uns.
+  text: |-
+    Sie bringen Ihre Wünsche mit.
+    Wir bringen alles zusammen.
+  schritte:
+    - title: Erst einmal zuhören.
+      text: In der kostenlosen Erstberatung sprechen wir über Ihre Ideen, Ihren Alltag und die Möglichkeiten Ihres Bades.
+    - title: Gemeinsam weiterdenken.
+      text: "Aufmaß, 3D-Planung, Materialien und Ausstattung: Aus einer Vorstellung entsteht ein durchdachtes Konzept."
+    - title: Mit Sorgfalt umsetzen.
+      text: Unsere Bauleitung koordiniert die Gewerke und begleitet die Arbeiten bis zur gemeinsamen Abnahme.
+ausstellung:
+  eyebrow: UNSERE AUSSTELLUNG IN STEGLITZ
+  headline: |-
+    Nicht nur sehen.
+    Spüren.
+  text: Oberflächen berühren. Formen vergleichen. Ein Gefühl für Ihren Stil entwickeln. In unserer Ausstellung entdecken Sie auf über 150 m² eine ausgewählte Vielfalt für Ihr neues Bad.
+  adresse: |-
+    Schloßstraße 67
+    12165 Berlin
+  oeffnungszeiten: |-
+    Montag–Freitag · 09:00–18:00 Uhr
+    und gerne nach Vereinbarung
+  button_label: Besuch vereinbaren
+  image: /media/ausstellung.jpg
+  image_alt: Inspirationsbild mit natürlichen Oberflächen und einer skulpturalen Badewanne
+ueber_uns:
+  eyebrow: HANDWERK MIT GESCHICHTE
+  headline: |-
+    In Berlin verwurzelt.
+    Für neue Ideen offen.
+  text: Seit über 100 Jahren gehört Sanitärhandwerk zu unserer Geschichte. Heute verbinden wir diese Erfahrung mit zeitgemäßer Badgestaltung und einem vielfältigen Team aus Planung und Handwerk. Was uns antreibt? Räume, die schön sind und im Alltag funktionieren.
+  zahl: "100"
+  zahl_zusatz: +
+  zahl_text: |-
+    JAHRE ERFAHRUNG.
+    IMMER NEUE IDEEN.
+  link_label: Unsere Geschichte
+kontakt:
+  eyebrow: LASSEN SIE UNS ANFANGEN
+  note: |-
+    Kostenlose Erstberatung.
+    Persönlich. Unverbindlich.
+  headline: |-
+    IHRE IDEE.
+    UNSER NÄCHSTES
+  headline_hell: LIEBLINGSBAD.
+  button_label: Beratung vereinbaren
+  telefon: 030 834 40 94
+  email: info@klimpelbaeder.de

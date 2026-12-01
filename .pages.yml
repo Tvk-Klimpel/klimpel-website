@@ -4,7 +4,148 @@
 # Rule for this file: every key in a content file must be declared here as a field,
 # because Pages CMS drops undeclared keys when it saves.
 
+# Uploaded images go to the media folder. Pages CMS saves them as /media/<file>;
+# the templates turn that into a relative path so it works under any address.
+media:
+  input: media
+  output: /media
+  categories: [image]
+
 content:
+  - name: startseite
+    label: Startseite
+    type: file
+    path: _data/startseite.yml
+    fields:
+      - name: seo
+        label: Suchmaschinen und geteilte Links
+        type: object
+        fields:
+          - { name: title, label: Seitentitel, description: Steht im Browser-Tab und bei Google als Überschrift., type: string, required: true, options: { maxlength: 70 } }
+          - { name: description, label: Kurzbeschreibung, description: Ein bis zwei Sätze. Steht bei Google unter dem Titel., type: text, options: { maxlength: 170 } }
+      - name: hero
+        label: Kopfbereich
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeilen oben links, description: Höchstens zwei Zeilen., type: text }
+          - { name: note, label: Kleine Zeilen oben rechts, description: Höchstens zwei Zeilen., type: text }
+          - { name: title_line1, label: Große Überschrift – Zeile 1, type: string, required: true, options: { maxlength: 12 } }
+          - { name: title_line2, label: Große Überschrift – Zeile 2, type: string, options: { maxlength: 16 } }
+          - { name: image, label: Bild, description: "Querformat, mindestens 1600 Pixel breit, höchstens 500 KB. Große Handyfotos vorher verkleinern.", type: image }
+          - { name: image_alt, label: Bildbeschreibung, description: "Ein Satz für Menschen, die das Bild nicht sehen können.", type: string }
+          - { name: image_link_label, label: Link im Bild, type: string, options: { maxlength: 40 } }
+          - { name: bottom_left, label: Zeile unter dem Bild links, type: string, options: { maxlength: 50 } }
+          - { name: bottom_right, label: Zeile unter dem Bild rechts, type: string, options: { maxlength: 30 } }
+      - name: intro
+        label: Einleitung
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeile, type: string }
+          - { name: headline, label: Überschrift, description: Eine Zeile im Feld ist eine Zeile auf der Seite. Höchstens drei Zeilen., type: text, required: true }
+          - { name: text_left, label: Text links, type: text }
+          - { name: text_right, label: Text rechts, type: text }
+          - { name: link_label, label: Link zu den Leistungen, type: string }
+      - name: inspiration
+        label: Inspiration
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeile, type: string }
+          - { name: headline, label: Überschrift, description: Höchstens zwei Zeilen., type: text, required: true }
+          - { name: text, label: Text rechts, description: Höchstens drei Zeilen., type: text }
+          - { name: note, label: Hinweis unter den Bildern, description: Leer = kein Hinweis., type: text }
+          - name: stil_1
+            label: Stil 1 (großes Bild)
+            type: object
+            fields:
+              - { name: title, label: Titel, type: string, required: true, options: { maxlength: 40 } }
+              - { name: tags, label: Stichworte, description: "Beispiel: HELLE TÖNE · KLARE FORMEN", type: string }
+              - { name: image, label: Bild, description: "Querformat, mindestens 1400 Pixel breit, höchstens 500 KB.", type: image }
+              - { name: image_alt, label: Bildbeschreibung, type: string }
+              - { name: text, label: Text im Fenster, description: "Erscheint, wenn man auf das Bild klickt.", type: text }
+          - name: stil_2
+            label: Stil 2 (kleines Bild)
+            type: object
+            fields:
+              - { name: title, label: Titel, type: string, required: true, options: { maxlength: 40 } }
+              - { name: tags, label: Stichworte, type: string }
+              - { name: image, label: Bild, description: "Querformat, mindestens 1400 Pixel breit, höchstens 500 KB.", type: image }
+              - { name: image_alt, label: Bildbeschreibung, type: string }
+              - { name: text, label: Text im Fenster, description: "Erscheint, wenn man auf das Bild klickt.", type: text }
+      - name: leistungen
+        label: Leistungen
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeile, type: string }
+          - { name: headline, label: Überschrift, description: Höchstens drei Zeilen., type: text, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: button_label, label: Beschriftung des Knopfs, type: string, options: { maxlength: 40 } }
+          - name: eintraege
+            label: Leistungen
+            description: Die erste Leistung ist auf der Seite aufgeklappt.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Titel, type: string, required: true, options: { maxlength: 50 } }
+              - { name: text, label: Text, type: text, required: true }
+              - { name: tags, label: Stichworte, description: "Beispiel: BERATUNG · PLANUNG", type: string }
+      - name: ablauf
+        label: Ablauf
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeile, type: string }
+          - { name: headline, label: Überschrift, type: text, required: true }
+          - { name: text, label: Text rechts, description: Höchstens zwei Zeilen., type: text }
+          - name: schritte
+            label: Schritte
+            description: Genau drei Schritte. Die Seite zeigt nur die ersten drei.
+            type: object
+            list:
+              min: 3
+              max: 3
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Titel, type: string, required: true, options: { maxlength: 40 } }
+              - { name: text, label: Text, type: text, required: true }
+      - name: ausstellung
+        label: Ausstellung
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeile, type: string }
+          - { name: headline, label: Überschrift, description: Höchstens zwei Zeilen., type: text, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: adresse, label: Adresse, description: Straße und Ort in zwei Zeilen., type: text }
+          - { name: oeffnungszeiten, label: Öffnungszeiten, type: text }
+          - { name: button_label, label: Beschriftung des Knopfs, type: string, options: { maxlength: 40 } }
+          - { name: image, label: Bild, description: "Mindestens 1400 Pixel breit, höchstens 500 KB.", type: image }
+          - { name: image_alt, label: Bildbeschreibung, type: string }
+      - name: ueber_uns
+        label: Über uns (Abschnitt auf der Startseite)
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeile, type: string }
+          - { name: headline, label: Überschrift, description: Höchstens zwei Zeilen., type: text, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: zahl, label: Große Zahl, type: string, options: { maxlength: 4 } }
+          - { name: zahl_zusatz, label: Zeichen hinter der Zahl, description: "Beispiel: +", type: string, options: { maxlength: 2 } }
+          - { name: zahl_text, label: Text unter der Zahl, description: Höchstens zwei Zeilen., type: text }
+          - { name: link_label, label: Link zur Seite „Über uns“, type: string }
+      - name: kontakt
+        label: Kontakt
+        type: object
+        fields:
+          - { name: eyebrow, label: Kleine Zeile, type: string }
+          - { name: note, label: Kleine Zeilen rechts, description: Höchstens zwei Zeilen., type: text }
+          - { name: headline, label: Große Überschrift, description: Höchstens zwei Zeilen., type: text, required: true }
+          - { name: headline_hell, label: Große Überschrift – letzte Zeile (heller), type: string, options: { maxlength: 16 } }
+          - { name: button_label, label: Beschriftung des Knopfs, type: string, options: { maxlength: 40 } }
+          - { name: telefon, label: Telefon, description: "Mit Vorwahl, Beispiel: 030 834 40 94. Gilt für die ganze Startseite.", type: string, required: true }
+          - { name: email, label: E-Mail, description: An diese Adresse gehen auch die Anfragen aus dem Anfrage-Fenster., type: string, required: true }
+
   - name: banner
     label: Aktions-Banner
     type: file
